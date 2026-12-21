@@ -1,0 +1,46 @@
+export default function LoginPage() {
+  return (
+    <div className="flex min-h-screen flex-col items-center justify-center bg-black px-6 text-center text-white">
+      <main className="flex w-full max-w-sm flex-col items-center gap-8">
+        {/* brand Word mark */}
+        <h1 className="text-3xl font-bold tracking-tight">
+          DevMash
+        </h1>
+
+        {/* Headline */}
+        <div className="space-y-4">
+          <h2 className="text-3xl font-semibold leading-tight tracking-tight">
+            Sign in to{" "}
+            <span className="rounded-md bg-white/10 px-2 py-0.5 font-mono text-[0.9em]">
+              DevMash
+            </span>
+          </h2>
+
+          {/* Subtext */}
+          <p className="text-sm leading-relaxed text-zinc-400">
+            Connect your developer account to search profiles, inspect repos,
+            ad manage your activities in one place.
+          </p>
+        </div>
+
+        {/* Auth Action Buttons */}
+        <div className="flex w-full flex-col gap-3 pt-2">
+          <button 
+            type="button"
+            className="flex h-12 w-full items-center justify-content gap-2 rounded-full bg-white px-5 text-sm font-medium text-black transition hover:bg-zinc-200"
+          >
+            {/* replace with github icon */}
+            <span>Continue with GitHub</span>
+          </button>
+
+          <button 
+            type="button"
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-transparent px-5 text-sm font-medium text-white transition hover:bg-white/10"
+          >
+            <span>Continue with GitLab</span>
+          </button>
+        </div>
+      </main>
+    </div>
+  );
+}
