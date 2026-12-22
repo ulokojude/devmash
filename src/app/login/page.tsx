@@ -3,9 +3,14 @@ export default function LoginPage() {
     <div className="flex min-h-screen flex-col items-center justify-center bg-black px-6 text-center text-white">
       <main className="flex w-full max-w-sm flex-col items-center gap-8">
         {/* brand Word mark */}
-        <h1 className="text-3xl font-bold tracking-tight">
-          DevMash
-        </h1>
+                <Image
+          className="dark:invert h-5 w-[100px]"
+          src="/devmash.png"
+          alt="Next.js logo"
+          width={100}
+          height={20}
+          priority
+        />
 
         {/* Headline */}
         <div className="space-y-4">
