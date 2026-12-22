@@ -1,15 +1,17 @@
+import Image from "next/image";
+
 export default function LoginPage() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-black px-6 text-center text-white">
       <main className="flex w-full max-w-sm flex-col items-center gap-8">
         {/* brand Word mark */}
-                <Image
-          className="dark:invert h-5 w-[100px]"
+        <Image
+          className=" w-75"
           src="/devmash.png"
           alt="Next.js logo"
-          width={100}
+          width={150}
           height={20}
-          priority
+          // priority
         />
 
         {/* Headline */}
@@ -32,10 +34,11 @@ export default function LoginPage() {
         <div className="flex w-full flex-col gap-3 pt-2">
           <button 
             type="button"
-            className="flex h-12 w-full items-center justify-content gap-2 rounded-full bg-white px-5 text-sm font-medium text-black transition hover:bg-zinc-200"
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-medium text-black transition hover:bg-zinc-200"
           >
             {/* replace with github icon */}
-            <span>Continue with GitHub</span>
+            <Image width={12} height={18} src="/github.svg" alt="GitHub Icon" className="h-5 w-5" />
+            <span className="text-lg">Continue with GitHub</span>
           </button>
 
           <button 
