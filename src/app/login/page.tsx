@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export default function LoginPage() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-black px-6 text-center text-white">
+    <div className="flex h-dvh flex-col items-center justify-center overflow-hidden bg-black px-6 text-center text-white">
       <main className="flex w-full max-w-sm flex-col items-center gap-8">
         {/* brand Word mark */}
         <Image
@@ -11,7 +11,6 @@ export default function LoginPage() {
           alt="Next.js logo"
           width={150}
           height={20}
-          // priority
         />
 
         {/* Headline */}
