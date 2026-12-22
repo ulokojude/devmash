@@ -44,7 +44,8 @@ export default function LoginPage() {
             type="button"
             className="flex h-12 w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-transparent px-5 text-sm font-medium text-white transition hover:bg-white/10"
           >
-            <span>Continue with GitLab</span>
+            <Image width={40} height={40} src="/gitlab.svg" alt="GitLab Icon" className="h-5 w-5" />
+            <span className="text-lg">Continue with GitLab</span>
           </button>
         </div>
       </main>
