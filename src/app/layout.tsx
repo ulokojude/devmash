@@ -13,8 +13,19 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://devmash.vercel.app"),
   title: "DevMash",
   description: "Developer Explorer Hub",
+  openGraph: { 
+    title: "DevMash",
+    description: "Developer Explorer Hub",
+    url: "https://devmash.vercel.app",
+    images: [{ url: '/devmash.png', width: 1200, height: 630, alt: 'DevMash Logo' }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/devmash.png"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
