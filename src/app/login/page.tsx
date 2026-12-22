@@ -25,7 +25,7 @@ export default function LoginPage() {
           {/* Subtext */}
           <p className="text-sm leading-relaxed text-zinc-400">
             Connect your developer account to search profiles, inspect repos,
-            ad manage your activities in one place.
+            and manage your activities in one place.
           </p>
         </div>
 
