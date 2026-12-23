@@ -14,41 +14,6 @@ type GitHubUser = {
   name?: string | null;
 };
 
-async function attachNames(users: GitHubUser[]): Promise<GitHubUser[]> {
-  const concurrency = 6;
-  const result = [...users];
-  let index = 0;
-
-  async function worker() {
-    while (index < users.length) {
-      const current = index++;
-      const login = users[current].login;
-      try {
-        const res = await fetch(
-          `https://api.github.com/users/${encodeURIComponent(login)}`,
-          {
-            headers: {
-              Accept: "application/vnd.github+json",
-            },
-          }
-        );
-        if (res.ok) {
-          const profile = await res.json();
-          result[current] = {
-            ...users[current],
-            name: profile.name ?? null,
-          };
-        }
-      } catch {
-        // Keep original entry if profile lookup fails
-      }
-    }
-  }
-
-  await Promise.all(Array.from({ length: concurrency }, worker));
-  return result;
-}
-
 export default function FollowPage() {
   const [username, setUsername] = useState("ulokojude");
   const [tab, setTab] = useState<FollowTab>("followers");
@@ -66,27 +31,20 @@ export default function FollowPage() {
       try {
         const cleanUser = username.trim() || "ulokojude";
         const res = await fetch(
-          `https://api.github.com/users/${encodeURIComponent(cleanUser)}/${tab}?per_page=30`,
-          {
-            headers: {
-              Accept: "application/vnd.github+json",
-            },
-          }
+          `/api/github/${encodeURIComponent(cleanUser)}/network?tab=${tab}`
         );
 
         if (!res.ok) {
           throw new Error(
             res.status === 404
               ? `GitHub user "${cleanUser}" was not found.`
-              : `GitHub API error (${res.status}).`
+              : `Failed to load follow data (${res.status}).`
           );
         }
 
         const data = (await res.json()) as GitHubUser[];
-        const enriched = await attachNames(data);
-
         if (!cancelled) {
-          setUsers(enriched);
+          setUsers(data);
         }
       } catch (err) {
         if (!cancelled) {
