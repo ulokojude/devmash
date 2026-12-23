@@ -1,4 +1,5 @@
 import Image from "next/image";
+import AuthFooter from "../components/AuthFooter";
 
 export default function LoginPage() {
   return (
@@ -48,7 +49,15 @@ export default function LoginPage() {
             <span className="text-lg">Continue with GitLab</span>
           </button>
         </div>
+
+        <AuthFooter 
+          noticeText= 'Don&apos;t have an account?'
+          linkText = 'Create Account'
+          route = '/signup'
+        />
+
       </main>
     </div>
   );
 }
+

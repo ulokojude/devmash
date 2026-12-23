@@ -1,7 +1,7 @@
 "use client";
 
+import AuthFooter from '../components/AuthFooter';
 import React, { useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 export default function SignUpPage() {
@@ -155,13 +155,13 @@ export default function SignUpPage() {
         </form>
 
         {/* Footer / Login Link */}
-        <div className="text-center mt-5 text-sm text-neutral-500">
-          Already have an account?{" "}
-          <Link href="/login" className="text-white hover:underline font-medium ml-1">
-            Sign in
-          </Link>
-        </div>
+        <AuthFooter 
+          noticeText = 'Already have an account?'
+          route = '/login'
+          linkText = 'Sign in'
+        />
       </div>
     </div>
   );
 }
+
