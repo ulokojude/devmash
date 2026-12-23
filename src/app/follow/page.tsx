@@ -11,6 +11,7 @@ type GitHubUser = {
   avatar_url: string;
   html_url: string;
   type: string;
+  name: string;
 };
 
 export default function FollowPage() {
@@ -162,9 +163,9 @@ export default function FollowPage() {
                   />
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-white">
-                      @{user.login}
+                      {user.name}
                     </p>
-                    <p className="text-xs text-neutral-500">{user.type}</p>
+                    <p className="text-xs text-neutral-500">@{user.login}</p>
                   </div>
                 </div>
 
