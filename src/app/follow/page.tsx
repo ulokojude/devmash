@@ -11,8 +11,43 @@ type GitHubUser = {
   avatar_url: string;
   html_url: string;
   type: string;
-  name?: string;
+  name?: string | null;
 };
+
+async function attachNames(users: GitHubUser[]): Promise<GitHubUser[]> {
+  const concurrency = 6;
+  const result = [...users];
+  let index = 0;
+
+  async function worker() {
+    while (index < users.length) {
+      const current = index++;
+      const login = users[current].login;
+      try {
+        const res = await fetch(
+          `https://api.github.com/users/${encodeURIComponent(login)}`,
+          {
+            headers: {
+              Accept: "application/vnd.github+json",
+            },
+          }
+        );
+        if (res.ok) {
+          const profile = await res.json();
+          result[current] = {
+            ...users[current],
+            name: profile.name ?? null,
+          };
+        }
+      } catch {
+        // Keep original entry if profile lookup fails
+      }
+    }
+  }
+
+  await Promise.all(Array.from({ length: concurrency }, worker));
+  return result;
+}
 
 export default function FollowPage() {
   const [username, setUsername] = useState("ulokojude");
@@ -48,8 +83,10 @@ export default function FollowPage() {
         }
 
         const data = (await res.json()) as GitHubUser[];
+        const enriched = await attachNames(data);
+
         if (!cancelled) {
-          setUsers(data);
+          setUsers(enriched);
         }
       } catch (err) {
         if (!cancelled) {
