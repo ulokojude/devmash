@@ -51,7 +51,7 @@ export default function LoginPage() {
         </div>
 
         <AuthFooter 
-          noticeText= 'Don&apos;t have an account?'
+          noticeText= "Don't have an account?"
           linkText = 'Create Account'
           route = '/signup'
         />
