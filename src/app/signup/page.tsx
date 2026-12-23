@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -57,13 +56,9 @@ export default function SignUpPage() {
       <div className="w-full max-w-md sm:max-w-lg flex flex-col">
         {/* Header / Logo Area */}
         <div className="text-center mb-6">
-          <Image
-            className=" w-75"
-            src="/devmash.png"
-            alt="Next.js logo"
-            width={150}
-            height={20}
-          />
+          <div className="text-2xl font-bold tracking-tight mb-3 font-sans">
+            DevMash
+          </div>
           <h1 className="text-xl sm:text-2xl font-bold tracking-tight">
             Create your account
           </h1>
