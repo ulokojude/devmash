@@ -1,6 +1,7 @@
 "use client";
 
 import AuthFooter from '../components/AuthFooter';
+import AuthHeader from '../components/AuthHeader';
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -55,14 +56,7 @@ export default function SignUpPage() {
     <div className="h-dvh w-full bg-black text-white flex flex-col justify-center items-center px-6 py-4 overflow-y-auto">
       <div className="w-full max-w-md sm:max-w-lg flex flex-col">
         {/* Header / Logo Area */}
-        <div className="text-center mb-6">
-          <div className="text-2xl font-bold tracking-tight mb-3 font-sans">
-            DevMash
-          </div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight">
-            Create your account
-          </h1>
-        </div>
+        <AuthHeader pageTitle = 'Create your Account' />
 
         {/* Form / Actions Box */}
         {error && (

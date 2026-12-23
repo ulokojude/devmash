@@ -1,27 +1,15 @@
 import Image from "next/image";
 import AuthFooter from "../components/AuthFooter";
+import AuthHeader from "../components/AuthHeader";
 
 export default function LoginPage() {
   return (
     <div className="flex h-dvh flex-col items-center justify-center overflow-hidden bg-black px-6 text-center text-white">
       <main className="flex w-full max-w-sm flex-col items-center gap-8">
         {/* brand Word mark */}
-        <Image
-          className=" w-75"
-          src="/devmash.png"
-          alt="Next.js logo"
-          width={150}
-          height={20}
-        />
-
-        {/* Headline */}
-        <div className="space-y-4">
-          <h2 className="text-3xl font-semibold leading-tight tracking-tight">
-            Sign in to{" "}
-            <span className="rounded-md bg-white/10 px-2 py-0.5 font-mono text-[0.9em]">
-              DevMash
-            </span>
-          </h2>
+        <div>
+          
+          <AuthHeader pageTitle = 'Sign in to DevMash' />
 
           {/* Subtext */}
           <p className="text-sm leading-relaxed text-zinc-400">
