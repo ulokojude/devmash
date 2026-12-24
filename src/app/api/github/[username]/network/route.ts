@@ -65,7 +65,7 @@ export async function GET(
   // 1. If ?tab=followers or ?tab=following is provided, return the network list
   if (tabParam === "followers" || tabParam === "following") {
     const res = await fetch(
-      `https://api.github.com/users/${encodeURIComponent(username)}/${tabParam}?per_page=30`,
+      `https://api.github.com/users/${encodeURIComponent(username)}/${tabParam}`,
       {
         headers,
         next: { revalidate: 300 }, // cache list for 5 minutes
