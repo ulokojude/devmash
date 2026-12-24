@@ -1,7 +1,5 @@
 
-type AuthHeaderPaameter = {
-  pageTitle: string 
-}
+import { AuthHeaderPaameter } from '../types'
 
 export default function AuthHeader ({pageTitle}: AuthHeaderPaameter) {
   return (

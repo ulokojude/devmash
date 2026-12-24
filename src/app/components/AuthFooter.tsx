@@ -2,13 +2,10 @@
 
 import Link from "next/link";
 
-type AuthFooterPaameter = {
-  linkText: string ;
-  noticeText: string ;
-  route: string ;
-}
+import { AuthFooterParameter } from "../types";
 
-export default function AuthFooter ({linkText, noticeText, route }: AuthFooterPaameter) {
+
+export default function AuthFooter ({linkText, noticeText, route }: AuthFooterParameter) {
   return (
     <div className="text-center mt-5 text-sm text-neutral-500">
       {noticeText}{" "}

@@ -1,13 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-
-type GitHubUser = {
-  id: number;
-  login: string;
-  avatar_url: string;
-  html_url: string;
-  type: string;
-  name?: string | null;
-};
+import { GitHubUser } from '../../../../types';
 
 function getGitHubHeaders(): HeadersInit {
   const headers: HeadersInit = {

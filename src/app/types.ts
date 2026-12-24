@@ -27,3 +27,13 @@ export type GitHubProfile = {
   hireable: boolean | null;
   created_at: string;
 };
+
+export type AuthFooterParameter = {
+  linkText: string ;
+  noticeText: string ;
+  route: string ;
+}
+
+export type AuthHeaderPaameter = {
+  pageTitle: string 
+}
