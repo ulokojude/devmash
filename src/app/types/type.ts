@@ -1,0 +1,29 @@
+export type FollowTab = "followers" | "following";
+
+export interface GitHubFollowUser {
+  id: number;
+  login: string;
+  avatar_url: string;
+  html_url: string;
+  type: "User" | "Organization" | string;
+}
+
+export type GitHubProfile = {
+  id: number;
+  login: string;
+  name: string | null;
+  avatar_url: string;
+  html_url: string;
+  bio: string | null;
+  company: string | null;
+  blog: string | null;
+  location: string | null;
+  email: string | null;
+  twitter_username: string | null;
+  public_repos: number;
+  public_gists: number;
+  followers: number;
+  following: number;
+  hireable: boolean | null;
+  created_at: string;
+};

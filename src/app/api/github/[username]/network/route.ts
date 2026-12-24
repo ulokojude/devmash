@@ -59,18 +59,38 @@ export async function GET(
   context: { params: Promise<{ username: string }> }
 ) {
   const { username } = await context.params;
-  const tab =
-    req.nextUrl.searchParams.get("tab") === "following"
-      ? "following"
-      : "followers";
-
+  const tabParam = req.nextUrl.searchParams.get("tab");
   const headers = getGitHubHeaders();
 
+  // 1. If ?tab=followers or ?tab=following is provided, return the network list
+  if (tabParam === "followers" || tabParam === "following") {
+    const res = await fetch(
+      `https://api.github.com/users/${encodeURIComponent(username)}/${tabParam}?per_page=30`,
+      {
+        headers,
+        next: { revalidate: 300 }, // cache list for 5 minutes
+      }
+    );
+
+    if (!res.ok) {
+      return NextResponse.json(
+        { error: `GitHub API error (${res.status}).` },
+        { status: res.status }
+      );
+    }
+
+    const rawUsers = (await res.json()) as GitHubUser[];
+    const enrichedUsers = await attachNames(rawUsers);
+
+    return NextResponse.json(enrichedUsers);
+  }
+
+  // 2. Otherwise, return the single user profile
   const res = await fetch(
-    `https://api.github.com/users/${encodeURIComponent(username)}/${tab}?per_page=30`,
+    `https://api.github.com/users/${encodeURIComponent(username)}`,
     {
       headers,
-      next: { revalidate: 300 }, // cache list for 5 minutes
+      next: { revalidate: 300 }, // cache profile for 5 minutes
     }
   );
 
@@ -81,8 +101,6 @@ export async function GET(
     );
   }
 
-  const rawUsers = (await res.json()) as GitHubUser[];
-  const enrichedUsers = await attachNames(rawUsers);
-
-  return NextResponse.json(enrichedUsers);
+  const profile = await res.json();
+  return NextResponse.json(profile);
 }
