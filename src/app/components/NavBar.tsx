@@ -17,7 +17,7 @@ export default function Navbar() {
   const pathname = usePathname();
   
   return (
-    <header className="w-full border-b border-neutral-800 bg-[#0d1117] text-white">
+    <header className="fixed top-0 left-0 right-0 z-50 w-full border-b border-neutral-800 bg-[#0d1117] text-white">
       <div className="w-full px-3 sm:px-5">
         {/* Top bar: wordmark flush left */}
         <div className="flex h-14 items-center gap-3">

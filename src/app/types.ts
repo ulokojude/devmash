@@ -8,6 +8,12 @@ export interface GitHubFollowUser {
   type: "User" | "Organization" | string;
 }
 
+export type url_params = {
+  tab: string | null;
+  user: string | null;
+  fol: string | null;
+}
+
 export type GitHubProfile = {
   id: number;
   login: string;
@@ -37,3 +43,14 @@ export type AuthFooterParameter = {
 export type AuthHeaderPaameter = {
   pageTitle: string 
 }
+
+
+export type Repo = {
+  id: number;
+  name: string;
+  description: string | null;
+  stargazers_count: number;
+  language: string | null;
+};
+
+//

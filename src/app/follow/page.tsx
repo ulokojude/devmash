@@ -1,202 +1,150 @@
 "use client";
 
-import React, { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import Image from "next/image";
+
+type Tab = "followers" | "following";
+
+type GitHubUser = {
+  id: number;
+  login: string;
+  name: string | null;
+  avatar_url: string;
+  html_url: string;
+};
+
+type ApiResponse = {
+  followers?: GitHubUser[];
+  following?: GitHubUser[];
+  error?: string;
+};
 
 export default function FollowPage() {
   return (
-    <Suspense
-      fallback={
-        <main className="min-h-dvh w-full bg-black text-white px-4 py-6 sm:px-8">
-          <div className="mx-auto max-w-4xl h-40 animate-pulse rounded-3xl border border-neutral-800 bg-[#121212]" />
-        </main>
-      }
-    >
-      <FollowContent />
+    <Suspense fallback={<main className="mx-auto max-w-5xl p-6 text-white">Loading...</main>}>
+      <FollowList />
     </Suspense>
   );
 }
 
-function FollowContent() {
+function FollowList() {
   const searchParams = useSearchParams();
+  const username = searchParams.get("username")?.trim() ?? "";
 
-  const initialUsername = (searchParams.get("username") || "ulokojude").trim();
-  const initialTab =
-    searchParams.get("tab") === "following" ? "following" : "followers";
-
-  const [usernameInput, setUsernameInput] = useState(initialUsername);
-  const [activeUsername, setActiveUsername] = useState(initialUsername);
-  const [tab, setTab] = useState<"followers" | "following">(initialTab);
-  const [users, setUsers] = useState<
-    Array<{
-      id: number;
-      login: string;
-      name?: string | null;
-      avatar_url: string;
-      html_url: string;
-      type: string;
-    }>
-  >([]);
+  const [tab, setTab] = useState<Tab>("followers");
+  const [users, setUsers] = useState<GitHubUser[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  // Keep state in sync if the user navigates via Followers/Following links on a profile page
   useEffect(() => {
-    const nextUser = (searchParams.get("username") || "ulokojude").trim();
-    const nextTab =
-      searchParams.get("tab") === "following" ? "following" : "followers";
+    if (!username) return;
 
-    setUsernameInput(nextUser);
-    setActiveUsername(nextUser);
-    setTab(nextTab);
-  }, [searchParams]);
-
-  useEffect(() => {
-    if (!activeUsername) return;
     let cancelled = false;
 
-    async function loadNetwork() {
+    async function loadUsers() {
       setLoading(true);
       setError("");
 
       try {
-        const res = await fetch(
-          `/api/github/${encodeURIComponent(activeUsername)}/network?tab=${tab}`
+        const response = await fetch(
+          `/api?username=${encodeURIComponent(username)}`
         );
+        const data: ApiResponse = await response.json();
 
-        if (!res.ok) {
-          throw new Error(
-            res.status === 404
-              ? `GitHub user "${activeUsername}" was not found.`
-              : `Failed to load ${tab} (${res.status}).`
-          );
+        if (!response.ok) {
+          throw new Error(data.error || `Request failed (${response.status}).`);
         }
 
-        const data = await res.json();
         if (!cancelled) {
-          setUsers(Array.isArray(data) ? data : []);
+          setUsers(data[tab] ?? []);
         }
       } catch (err) {
         if (!cancelled) {
           setUsers([]);
-          setError(
-            err instanceof Error ? err.message : `Failed to load ${tab}.`
-          );
+          setError(err instanceof Error ? err.message : "Could not load users.");
         }
       } finally {
-        if (!cancelled) {
-          setLoading(false);
-        }
+        if (!cancelled) setLoading(false);
       }
     }
 
-    loadNetwork();
+    loadUsers();
     return () => {
       cancelled = true;
     };
-  }, [activeUsername, tab]);
+  }, [username, tab]);
 
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    const clean = usernameInput.trim();
-    if (!clean) return;
-    setActiveUsername(clean);
-  }
-
-  // Keep your existing JSX for the header, Followers/Following toggle,
-  // form, error banner, and list/grid cards—just bind them to:
-  // - usernameInput / handleSubmit
-  // - tab ("followers" | "following")
-  // - activeUsername
-  // - users, loading, error
   return (
-    <main className="min-h-dvh w-full bg-black text-white px-4 py-6 sm:px-8">
-      <div className="mx-auto max-w-4xl space-y-6">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-bold">@{activeUsername}</h1>
-          <p className="text-sm text-neutral-400">
-            GitHub {tab} in list view on mobile, grid view on desktop
+    <main className="min-h-dvh bg-black px-4 py-8 text-white sm:px-6">
+      <section className="mx-auto max-w-5xl space-y-6">
+        <header>
+          <h1 className="text-2xl font-bold">
+            {username ? `@${username}` : "GitHub follows"}
+          </h1>
+          <p className="mt-1 text-sm text-neutral-400">
+            Browse followers and following.
           </p>
-        </div>
+        </header>
 
-        <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={() => setTab("followers")}
-            className={`rounded-full px-4 py-1.5 text-sm ${
-              tab === "followers"
-                ? "bg-white text-black font-medium"
-                : "bg-[#121212] text-neutral-300 border border-neutral-800"
-            }`}
-          >
-            Followers
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab("following")}
-            className={`rounded-full px-4 py-1.5 text-sm ${
-              tab === "following"
-                ? "bg-white text-black font-medium"
-                : "bg-[#121212] text-neutral-300 border border-neutral-800"
-            }`}
-          >
-            Following
-          </button>
-        </div>
+        <nav className="flex gap-2" aria-label="Follow list">
+          {(["followers", "following"] as const).map((item) => (
+            <button
+              key={item}
+              type="button"
+              aria-pressed={tab === item}
+              onClick={() => setTab(item)}
+              className={`rounded-full px-4 py-2 text-sm capitalize ${
+                tab === item
+                  ? "bg-white font-medium text-black"
+                  : "border border-neutral-800 bg-neutral-900 text-neutral-300"
+              }`}
+            >
+              {item}
+            </button>
+          ))}
+        </nav>
 
-        <form onSubmit={handleSubmit} className="flex gap-2">
-          <input
-            value={usernameInput}
-            onChange={(e) => setUsernameInput(e.target.value)}
-            className="flex-1 rounded-xl border border-neutral-800 bg-[#121212] px-3.5 py-2 text-sm text-white"
-            placeholder="GitHub username"
-          />
-          <button
-            type="submit"
-            className="rounded-xl border border-neutral-800 bg-[#121212] px-4 py-2 text-sm text-white hover:border-neutral-600"
-          >
-            Load
-          </button>
-        </form>
-
-        {error && (
-          <div className="rounded-2xl border border-red-500/30 bg-red-950/40 px-4 py-3 text-sm text-red-200">
-            {error}
-          </div>
-        )}
-
-        {loading ? (
-          <p className="text-sm text-neutral-400">Loading {tab}...</p>
+        {!username ? (
+          <p className="text-neutral-400">
+            Add a username to the URL, like <code>/follow?username=vercel</code>.
+          </p>
+        ) : loading ? (
+          <p className="text-neutral-400">Loading {tab}...</p>
+        ) : error ? (
+          <p role="alert" className="text-red-400">{error}</p>
         ) : users.length === 0 ? (
-          <p className="text-sm text-neutral-500">
-            No {tab} found for @{activeUsername}.
-          </p>
+          <p className="text-neutral-400">No {tab} found.</p>
         ) : (
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {users.map((user) => (
-              <a
-                key={user.id}
-                href={`/${encodeURIComponent(user.login)}`}
-                className="flex items-center gap-3 rounded-2xl border border-neutral-800 bg-[#121212] p-3.5 transition hover:border-neutral-600"
-              >
-                <img
-                  src={user.avatar_url}
-                  alt={`${user.login}'s avatar`}
-                  className="h-11 w-11 rounded-full object-cover"
-                />
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-white">
-                    {user.name || user.login}
-                  </p>
-                  <p className="truncate text-xs text-neutral-400">
-                    @{user.login}
-                  </p>
-                </div>
-              </a>
+              <li key={user.id}>
+                <a
+                  href={user.html_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-3 rounded-xl border border-neutral-800 bg-neutral-950 p-4 transition hover:border-neutral-600"
+                >
+                  <Image
+                    src={user.avatar_url}
+                    alt=""
+                    loading="lazy"
+                    className="h-12 w-12 rounded-full"
+                  />
+                  <span className="min-w-0">
+                    <span className="block truncate font-medium">
+                      {user.name || user.login}
+                    </span>
+                    <span className="block truncate text-sm text-neutral-400">
+                      @{user.login}
+                    </span>
+                  </span>
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
-      </div>
+      </section>
     </main>
   );
 }

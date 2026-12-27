@@ -1,16 +1,15 @@
 import NavBar from "../components/NavBar";
-import ProfileEngine from "./ProfileEngine"
+// import ProfileEngine from "./ProfileEngine"
+import Repos from "./Repos";
 
 export default function Profile () {
   return (
     <>
-      <div className="fixed top-0 left-0 right-0 z-50 w-full">
-        <NavBar 
+      <NavBar />
 
-        />
-      </div>
+      {/* <Repos />  */}
     </>
   );
-  ProfileEngine()
+  // ProfileEngine()
   
 }
