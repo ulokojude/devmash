@@ -1,7 +1,5 @@
 "use client";
-
-import AuthFooter from '../components/AuthFooter';
-import AuthHeader from '../components/AuthHeader';
+import { AuthFooter, AuthHeader } from "../components";
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 

@@ -1,6 +1,5 @@
 import Image from "next/image";
-import AuthFooter from "../components/AuthFooter";
-import AuthHeader from "../components/AuthHeader";
+import { AuthFooter, AuthHeader } from "../components";
 
 export default function LoginPage() {
   return (
