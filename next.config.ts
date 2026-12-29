@@ -1,12 +1,23 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "avatars.githubusercontent.com",
+        pathname: "/**",
+      }
+    ]
+  },
+  allowedDevOrigins: ["10.117.148.141"],
   experimental: {
-    agentFeedback: true,
+    agentFeedback: false,
+    agentUpgrade: false
   },
   cacheComponents: true,
   partialPrefetching: true,
+  agentRules: false,
   reactCompiler: true,
   turbopack: {
     rules: {

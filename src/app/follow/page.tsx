@@ -120,14 +120,19 @@ function FollowList() {
             {users.map((user) => (
               <li key={user.id}>
                 <a
-                  href={user.html_url}
+                // the below link is meant to view the usera profile
+                // adding follow page as experimental for going through
+                // the whole network
+                  href={`devmash.vercel.app/follow?username=${user.html_url}`}
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center gap-3 rounded-xl border border-neutral-800 bg-neutral-950 p-4 transition hover:border-neutral-600"
                 >
                   <Image
+                    width={48}
+                    height={48}
                     src={user.avatar_url}
-                    alt=""
+                    alt={user.avatar_url ? `${user.login}'s avatar` : "User avatar"}
                     loading="lazy"
                     className="h-12 w-12 rounded-full"
                   />
