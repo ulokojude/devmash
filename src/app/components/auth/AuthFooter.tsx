@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-import { AuthFooterParameter } from "../types";
+import { AuthFooterParameter } from "../../types";
 
 
 export default function AuthFooter ({linkText, noticeText, route }: AuthFooterParameter) {

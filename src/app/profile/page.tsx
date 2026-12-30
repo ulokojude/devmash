@@ -1,15 +1,20 @@
-import NavBar from "../components/NavBar";
-// import ProfileEngine from "./ProfileEngine"
-import Repos from "./Repos";
+import { NavBar, Footer } from "../components"
+function Display () {
+  return (
+    <>
+      
+    </>
+  )
+}
 
-export default function Profile () {
+export default function Profile() {
   return (
     <>
       <NavBar />
-
-      {/* <Repos />  */}
+      <div>
+        <Display />
+      </div>
+      <Footer />
     </>
-  );
-  // ProfileEngine()
-  
+  )
 }
