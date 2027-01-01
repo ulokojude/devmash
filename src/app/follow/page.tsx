@@ -4,21 +4,8 @@ import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 
-type Tab = "followers" | "following";
+import { GitHubUser, ApiResponse, Tab } from "../types"
 
-type GitHubUser = {
-  id: number;
-  login: string;
-  name: string | null;
-  avatar_url: string;
-  html_url: string;
-};
-
-type ApiResponse = {
-  followers?: GitHubUser[];
-  following?: GitHubUser[];
-  error?: string;
-};
 
 export default function FollowPage() {
   return (
@@ -107,7 +94,8 @@ function FollowList() {
 
         {!username ? (
           <p className="text-neutral-400">
-            Add a username to the URL, like <code>/follow?username=vercel</code>.
+            Add a username to the URL, like 
+            <code>/follow?username=vercel</code>.
           </p>
         ) : loading ? (
           <p className="text-neutral-400">Loading {tab}...</p>
@@ -120,10 +108,10 @@ function FollowList() {
             {users.map((user) => (
               <li key={user.id}>
                 <a
-                // the below link is meant to view the usera profile
+                // the below link is meant to view the user profile
                 // adding follow page as experimental for going through
                 // the whole network
-                  href={`/follow?username=${user.html_url}`}
+                  href={`/follow?username=${user.login}`}
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center gap-3 rounded-xl border border-neutral-800 bg-neutral-950 p-4 transition hover:border-neutral-600"

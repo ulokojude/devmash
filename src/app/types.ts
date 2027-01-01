@@ -54,3 +54,19 @@ export type Repo = {
 };
 
 //
+
+export type GitHubUser = {
+  id: number;
+  login: string;
+  name: string | null;
+  avatar_url: string;
+  html_url: string;
+};
+
+export type ApiResponse = {
+  followers?: GitHubUser[];
+  following?: GitHubUser[];
+  error?: string;
+};
+
+export type Tab = "followers" | "following";
