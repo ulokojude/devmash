@@ -2,8 +2,8 @@ import Link from "next/link"
 
 export default function PageNotFound () {
   return (
-    <main className="min-h-screen flex items-center justify-content px-4">
-      <div className="text-center">
+    <main className="min-h-screen w-full flex items-center justify-content px-4">
+      <div className="w-full text-center">
         <h1 className="text-6xl sm:text-7xl font-bold">404</h1>
 
         <h2 className="mt-3 text-xl sm:text-2xl font-semibold">
