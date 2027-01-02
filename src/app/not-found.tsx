@@ -1,24 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-
-const STORAGE_KEY = "lastValidPage";
 
 export default function PageNotFound() {
-  const [backUrl, setBackUrl] = useState<string>("/");
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    const saved = sessionStorage.getItem(STORAGE_KEY);
-    if (saved && saved.startsWith("/")) {
-      setBackUrl(saved);
-    }
-    setReady(true);
-  }, []);
-
-  const label = !ready || backUrl === "/" ? "Go back home" : "Go back to previous page";
-
   return (
     <main className="h-dvh w-full overflow-hidden flex items-center justify-center px-4">
       <div className="w-full text-center">
@@ -31,10 +15,10 @@ export default function PageNotFound() {
         </p>
 
         <Link
-          href={backUrl}
+          href="/"
           className="inline-block mt-6 bg-black text-white px-5 py-2.5 rounded-full text-sm font-medium"
         >
-          {label}
+          Back To Home
         </Link>
       </div>
     </main>
