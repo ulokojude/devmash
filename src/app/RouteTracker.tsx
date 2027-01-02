@@ -3,12 +3,14 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
+const STORAGE_KEY = "lastValidPage";
+
 export default function RouteTracker() {
   const pathname = usePathname();
 
   useEffect(() => {
-    // save last valid page to session storage
-    sessionStorage.setItem("lastValidPage", pathname);
+    if (!pathname || !pathname.startsWith("/")) return;
+    sessionStorage.setItem(STORAGE_KEY, pathname);
   }, [pathname]);
 
   return null;
