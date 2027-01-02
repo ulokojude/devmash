@@ -1,5 +1,4 @@
 export { default as UserNotFound } from "./error/UsersNotFound";
-export { default as PageNotFound } from "./error/PageNotFound";
 export { default as ProfileError } from "./error/ProfileError";
 export { default as NetworkError } from "./error/NetworkError";
 export { default as NoRepository } from "./error/NoRepository";

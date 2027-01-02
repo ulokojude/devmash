@@ -30,7 +30,7 @@
         "./src/*"
       ]
     },
-    "esModuleInterop": true
+    // "esModuleInterop": true
   },
   "include": [
     "next-env.d.ts",
